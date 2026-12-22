@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متابعة اختباراتي</title>
+<meta name="claude:search" content="Arabic study tracker for third-year medical term exams: OSCE, OSPE, MCQ and SAQ. Shows a countdown, a day-by-day plan and lecture checklists where the student ticks what is studied, reviewed, weak or strong.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f2ed;--card:#fff;--tx:#1b1c1a;--mu:#76756e;--bd:#e7e5dc;--ac:#0f766e;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121315;--card:#1d1f23;--tx:#ecebe6;--mu:#9a998f;--bd:#30333a;--ac:#2dd4bf;--sh:none}}
+:root[data-theme="dark"]{--bg:#121315;--card:#1d1f23;--tx:#ecebe6;--mu:#9a998f;--bd:#30333a;--ac:#2dd4bf;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}
+.hero small{opacity:.8;font-size:12px;text-transform:uppercase;letter-spacing:0}
+.hero .nm{font-size:18px;font-weight:600;margin:2px 0 10px}
+.hero .cdn{display:flex;align-items:baseline;gap:8px}
+.hero .cdn b{font-size:44px;line-height:1}
+.hr{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);flex-wrap:wrap}
+.hr input{width:64px;padding:6px 8px;border:0;border-radius:10px;font:inherit;text-align:center}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:6px}
+.tabs button{flex:none;background:var(--card);border:1px solid var(--bd);color:var(--mu);border-radius:22px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.ov{display:flex;align-items:center;gap:16px}
+.ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:60px;height:60px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:17px}
+.ov b{font-size:16px}.ov p{margin:0;color:var(--mu);font-size:14px}
+.gh{display:flex;align-items:center;gap:10px;cursor:pointer}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.gh h2{font-size:17px;margin:0;flex:1}
+.pill{font-size:12px;background:var(--bg);color:var(--mu);border-radius:20px;padding:1px 10px}
+.chev{color:var(--mu);transition:transform .2s;font-size:12px}
+.g.cl .chev{transform:rotate(90deg)}.g.cl .items{display:none}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.it{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd);font-size:15px}
+.it:first-child{border-top:0}
+.it label{flex:1;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.it input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--bd);border-radius:7px;flex:none;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+.it input:checked{background:var(--c);border-color:var(--c)}
+.it input:checked::after{content:"\2713";color:#fff;font-size:14px;font-weight:700}
+.it input:checked+span{color:var(--mu);text-decoration:line-through}
+.x{background:none;border:0;color:var(--mu);font-size:18px;cursor:pointer;padding:0 6px}
+.chips{width:100%;display:flex;gap:6px;flex-wrap:wrap;padding-inline-start:34px;margin-top:2px}
+.ch{border:1px solid var(--bd);background:var(--bg);color:var(--mu);border-radius:20px;padding:2px 12px;font:inherit;font-size:12px;cursor:pointer}
+.lk{text-decoration:none;color:var(--ac);border-color:var(--ac)}
+.ch.on{background:var(--c);border-color:var(--c);color:#fff}
+.empty{color:var(--mu);font-size:13px;margin:10px 0 0}
+.note{color:var(--mu);font-size:13px;margin:0 2px 12px}
+.add h2{font-size:16px;margin:0 0 10px}
+.add select,.add input{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px;margin-bottom:8px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.reset{display:block;margin:14px auto 0;background:none;border:0;color:var(--mu);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.ev{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--bd);border-inline-start:5px solid var(--c);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--sh)}
+.ev.past{opacity:.45}.ev.now{outline:2px solid var(--ac)}
+.dt{text-align:center;min-width:46px;line-height:1.2}.dt b{display:block;font-size:24px}.dt span{font-size:12px;color:var(--mu);text-transform:uppercase}
+.ev .nm{flex:1;font-size:15px;font-weight:600}.ev .nm small{display:block;color:var(--mu);font-size:12px;font-weight:400}
+.cd{font-size:12px;background:var(--bg);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ev.ex .cd{background:var(--c);color:#fff}
+.plw{display:flex;flex-direction:column}.plw .now{order:-1}.pl{border-inline-start:5px solid var(--c)}.pl.past{opacity:.55}.pl.now{outline:2px solid var(--ac)}.pl .hd{display:flex;gap:8px;align-items:center;margin-bottom:4px}.pl .hd h2{font-size:16px;margin:0}.pl .hd .fl{flex:1;color:var(--mu);font-size:12px}.it small{color:var(--mu);font-size:12px}
+.xs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.xc{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}
+.xc .xh{display:flex;justify-content:space-between;font-size:14px}.xc .xh span{color:var(--mu);font-size:13px}.xc small{color:var(--mu);font-size:12px}.xc .bar{margin:8px 0 4px}
+.pb{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}.pb button{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:20px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
+.pl .hd{cursor:pointer}.pl.cl .items{display:none}.pl.cl .chev{transform:rotate(90deg)}.pl.dn .pill{background:#3f9142;color:#fff}.plw .past{order:5}
+.hb{flex:1;min-width:80px;height:8px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden}.hb i{display:block;height:100%;background:#fff;transition:width .3s}
+@keyframes pop{50%{transform:scale(1.25)}}.it input:checked{animation:pop .2s}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<small>الاختبار الجاي</small>
+<div class="nm" id="nx"></div>
+<div class="cdn"><b id="nd">-</b><span id="nl"></span></div>
+<div class="hr" id="ts"></div>
+<small id="sy" role="status">جاري الاتصال...</small>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="pn"></div>
+</main>
+<script>
+var T={
+mcq:{n:"MCQ & EMQ",g:[
+["Physiology","#2a9d8f",["Introduction to the renal system","Renal filtration","Renal tubular mechanism I","Renal tubular mechanism II","Pathophysiology of acute kidney injury","Pathophysiology of chronic renal failure","Micturition and continence","Control of body fluid osmolarity","Control of body fluid volume","Introduction to acid-base balance in biological fluids","Regulatory mechanism","Case studies of acidosis and alkalosis (1)","Case studies of acidosis and alkalosis (2)"]],
+["Anatomy","#e76f51",["Anatomy of the urinary system (1)","Anatomy of the urinary system (2)","Histology of the urinary system","The nephron","Embryology of the urinary system and anomalies"]],
+["Microbiology","#e9a820",["Urinary tract infections I","Urinary tract infections II","Urinary tract infections III (parasitic infections)"]],
+["Pharmacology","#8e6bd1",["Drugs in the treatment of UTI and urinary antiseptics","Diuretics and pharmacological treatment of renal disorders (2 hours)"]],
+["Biochemistry","#3b82f6",["Laboratory investigations for the renal system 1","Laboratory investigations for the renal system 2"]],
+["Health","#d1578b",["Health promotion and vaccinations","Health promotion and family planning","Health promotion and HIV/AIDS","Health promotion and TB","Health promotion and malaria"]]]},
+saq:{n:"SAQ",note:"34 محاضرة حسب الـ SAQ Study Checklist. الرابط تحت كل محاضرة يفتح تفريغها، أو المحاضرة نفسها إذا ما لها تفريغ. محاضرات Renal بتنزل لاحقًا.",g:[["CVS","#d1578b",["Anatomy: Blood supply and nerve supply with its clinical application","Anatomy: Congenital abnormalities of the heart and great vessels","Physiology: The electrical activity of the heart","Physiology: The heart as a muscular pump, cardiac output","Physiology: Microcirculation and lymphatic system","Physiology: Regulation of arterial blood pressure","Pharmacology: Cardiac stimulants and drugs used to treat shock","Pharmacology: Heart failure 1","Pharmacology: Heart failure 2","Pharmacology: Treatment of hypertension","Microbiology: Parasitic infections of the CVS","Microbiology: Pyrexia of unknown origin and microbes of the CVS","Health: Examples of effective health promotion","Health: Approaches of health promotion"]],["Respiratory","#3b82f6",["Anatomy: Chest wall and diaphragm","Anatomy: Clinical anatomy of lungs & pleura 1","Anatomy: Clinical anatomy of lungs & pleura 2","Physiology: Lung function tests","Physiology: Pulmonary ventilation and perfusion, perfusion matching","Physiology: Biomechanics of breathing 1","Pharmacology: COPD and treatment of cough","Pharmacology: Pulmonary antimicrobials 1","Pharmacology: Pulmonary antimicrobials 2","Microbiology: Infectious diseases of the respiratory system 3, pneumonia","Immunology: Respiratory immunology, allergy and host defenses","Health: Health promotion in clinical settings"]],["GIT","#e76f51",["Anatomy: Anatomy of gastrointestinal tract 2","Physiology: Large intestine & applied physiology (ulcerative colitis only)","Pharmacology: Treatment of ulcerative colitis","Microbiology: Parasitic infections of the GIT 2","Microbiology: GIT infections","Health: Health promotion 2030","Biochemistry: Energy balance concept in humans","Biochemistry: Measurement and assessment of nutritional status"]]]},
+ospe:{n:"OSPE",note:"17 بند حسب الـ OSPE Checklist. الأحد 27 ديسمبر، 9:00 صباحًا، 20 سؤال.",g:[["CVS","#d1578b",["Anatomy: Lab manual, pages 7-12","Anatomy: Imaging I","Anatomy: Histology practical","Microbiology practical: Identification of CVS pathogens"]],["Respiratory","#3b82f6",["Anatomy: Lab manual, pages 13-21","Anatomy: Histology, respiratory system","Anatomy: Imaging II","Physiology: Lung volumes and capacities, spirometry","Microbiology: Infectious disease of the respiratory system"]],["GIT","#e76f51",["Anatomy: Lab manual, pages 12-21 & 49-56","Anatomy: Histology GIT 1","Anatomy: Histology practical GIT 2","Anatomy: Imaging III","Microbiology: Infections of GIT"]],["Renal","#2a9d8f",["Anatomy: Lab manual","Anatomy: Histology of the urinary system","Microbiology: UTI"]]]},
+osce:{n:"OSCE",g:[["GIT","#e76f51",["GIT history taking","GIT general examination","GIT local examination","Dehydration & obesity assessment"]],["Renal","#2a9d8f",["Renal history taking","Renal system examination","Urinalysis dipstick test"]],["General","#8e6bd1",["History: Undifferentiated presentations"]]]},
+plan:{n:"الخطة"},dts:{n:"المواعيد"}};
+// Drive files behind each lecture: id -> [label, file id]
+var LK={"mcq|0|0":[["الملف","1TlZwwJ6zaI83k7KT3TW_CQ_86JECSHKq"]],"mcq|0|1":[["الملف","1QsOhnvR0t8a00jHyEK2spXqyRTgDClvN"]],"mcq|0|2":[["الملف","1j4AEv0k3SoAWVn5ejScY5kQ0kUUj_8Wy"]],"mcq|0|3":[["الملف","1MqSnVF46I1Pw-8QsjGygTMRJgYGhFWSe"]],"mcq|0|4":[["الملف","1gjoSwczLlsu1wSXhSB1D8SwlO7KDmGUI"]],"mcq|0|5":[["الملف","1KoT1cqcCw1YuP4kmRoDGqFVsEmIBuzIj"]],"mcq|0|6":[["الملف","1N6PTzhzRxFYz-JgkxHn4QaNYI-FJAiWH"]],"mcq|0|7":[["الملف","1O7vcIIkFT2JTmzuD7EcGgXizPskEE__w"]],"mcq|0|8":[["تفريغ","1DhRmImIWFynTJ34KvotCiDd0B-63Pre8"]],"mcq|0|9":[["الملف","1_BnA5FHBIpnXFP0LhxFyhZ8GEV8PGpwh"]],"mcq|0|11":[["الملف","1dl_wvmyOltXRH_DhccuvEdBeJ0YqDUy6"]],"mcq|0|12":[["الملف","122XQQ-_9RkrfdrNVqQldlbgYzCDmPUEJ"]],"mcq|1|1":[["تفريغ","1KkQwe7xZT2874GZ_XzgSHeQfp7HyyrNn"]],"mcq|1|2":[["محاضرة 1","1Yz9sDNs3fsCyVvbk-64itYjpH6U2V7eq"],["محاضرة 2","18bvclGchtHngzyvBS8E0Bd1AVJ5hHotx"]],"mcq|1|3":[["الملف","1xC1Yd1O7wnEXsha5FK2vE9EGoNPyCuAE"]],"mcq|1|4":[["تفريغ","18uwyg6k-ad84p-3yLPNT0tS6VCA8shpO"]],"mcq|2|0":[["UTI 1 & 2","1rtlpa0DG7m_WSP70EQV6EFmxt0b-3a6K"]],"mcq|2|1":[["UTI 1 & 2","1rtlpa0DG7m_WSP70EQV6EFmxt0b-3a6K"]],"mcq|2|2":[["تفريغ","1j1Zz26PViPw7dWAXVikrOCK92WB6fW2v"]],"mcq|3|0":[["الملف","1-QqqVUs8bnwuaZTG6UFLNNX0ZgEabrIx"]],"mcq|3|1":[["الملف","1eJAJP86Z41ujYkFat6cEnj6tiJ8i1XHD"]],"mcq|4|0":[["1 & 2","1xlnsOsdYmNfLQvkt405KPJTiqL-0IV4e"]],"mcq|4|1":[["1 & 2","1xlnsOsdYmNfLQvkt405KPJTiqL-0IV4e"]],"mcq|5|0":[["الملف","1cS4nsRGCTLcmutDpIpu3JwCW8DTweE64"]],"mcq|5|1":[["الملف","1bMPFyZptfmqUmShk-hEnRjlB3_-c9Vki"]],"mcq|5|2":[["HIV, TB, Malaria","18YBs_hswm0HLo_-Zy8CZVSPzMauWSxSm"]],"mcq|5|3":[["HIV, TB, Malaria","18YBs_hswm0HLo_-Zy8CZVSPzMauWSxSm"]],"mcq|5|4":[["HIV, TB, Malaria","18YBs_hswm0HLo_-Zy8CZVSPzMauWSxSm"]],"osce|0|0":[["الشرح","1UoPqDgyY7kmI32mkSo4pbe4uK5cHsXbg"],["مقطع","https://www.youtube.com/watch?v=Id5WG38qzG4"],["التشيك لست","1JbByqzf63LASd1a5PKW1jeoJSvO7J_Qm"],["ملخص GIT","1zFccW5sOTrAOQ645iwWLLI69Wg7VrWKX"]],"osce|0|1":[["الشرح","1vLPSISRqHWSwnXAJ-m-XHwRuyq5Cbk_x"],["مقطع","https://www.youtube.com/watch?v=PYAnF6GJY2I"],["التشيك لست","1AMAawRW6WYsEqaLJILPnZ25lgYEagXHy"],["وش تقول","13poJD-UDQDDDiTFw7WjV3A5hHG4lT_9Z"]],"osce|0|2":[["الشرح","1_4QJwZs-tJSJqpt-RRQjL3xvh6h3btwF"],["مقطع","https://www.youtube.com/watch?v=PYAnF6GJY2I"],["التشيك لست","13t5UVmkn59VO_sm1Z0zSa19pvWB2cflP"],["وش تقول","13poJD-UDQDDDiTFw7WjV3A5hHG4lT_9Z"]],"osce|0|3":[["الشرح","10fYoSNr7O4HD4ZarOgQyZJnjgi-MXHP2"],["مقطع","https://www.youtube.com/watch?v=7xQ22OVNzAg"],["التشيك لست","1TPpi0Li0xeL5BcLNG6-N7uXVIyydg4QK"],["ملخص السمنة","1au_D1HoKZi6SmjS8FtNOhLenbRt8oJ4k"]],"osce|1|0":[["الشرح","1rsuH341XfJCLpsA_fpaQVRfkJo1Meivz"],["مقطع","https://www.youtube.com/watch?v=DAffjEHHDx4"],["التشيك لست","1JzRcOXiREO7CfTC1Ea-rDyjd3XTYJ99w"],["ملخص Renal","1cFZcF59hbzwr9I3zj7a-tS6G4P909yk9"]],"osce|1|1":[["الشرح","1js-yWNtMyXRmMtSO5OvxkdPPyC6Vx1_9"],["مقطع","https://www.youtube.com/watch?v=PPhwQgsebKY"],["التشيك لست","1D5WJBCSlSF0Jhmnv6pA6YGOTYjH7fNCD"],["وش تقول","13poJD-UDQDDDiTFw7WjV3A5hHG4lT_9Z"]],"osce|1|2":[["الشرح","1cfpw6PWp7ag0frEOi9_BNUBQ7PB3_NDv"],["مقطع","https://www.youtube.com/watch?v=Kg-8D7_3R3w"],["التشيك لست","1tsoCuykDPIhkXZgYx_SMp0V4mjOcuJ8x"]],"osce|2|0":[["الشرح","1SDWnNmR6MDXsuZzGQvQEr5iNdP98-MB6"],["مقطع","https://www.youtube.com/watch?v=PwvqMoIpFM4"],["التشيك لست","1FVqjbOYu27p3zjqWyDouiUUjPN-Hu4qH"],["ملخص التعب","18oeBrAM2u9NtHtzSwoPDsAxes_dkJDHL"]],"saq|0|0":[["تفريغ","1gfJaPeUFCK1e7RiwLskJ1WAawGzJhryG"]],"saq|0|1":[["تفريغ","1NlEiDLbihW1R3cmbuDMwlLbzzfQbx5Bw"]],"saq|0|2":[["تفريغ","1uqVMPu8ruARchmzKRmVALK49_6tgfsAR"]],"saq|0|3":[["تفريغ","1jg5crrnwu59xqMrm3d4Mln2mmnpj4iTY"]],"saq|0|4":[["تفريغ","10s3UJMdIGwO8wOGozwz56m4Lf7-xjJ0s"]],"saq|0|5":[["تفريغ","1lkh5ABNdJcyMoFb6ZR43a8iFu1Hqjp6z"]],"saq|0|6":[["تفريغ","15ehicOz79-i6mHmvQG0q7vbFC-ZBkYUA"]],"saq|0|7":[["تفريغ","1RHVHKRv8ouQJzp4ETvj5KMFZQPf2Hrlu"]],"saq|0|8":[["محاضرة","1BM6GSVg6pO_aXYVXgyHCy7S1TRz1QaTd"]],"saq|0|9":[["تفريغ 1","1YEOFfabAfI3SZ6I1RqX__H0AHgK81YTo"],["تفريغ 2","19nDR7VdTcjB-EBfoTT9sRJ8G1C5ppTU6"]],"saq|0|10":[["تفريغ","1w6TrFy3xizoQB3x1Yn3DPrw18BDusPZF"]],"saq|0|11":[["تفريغ PUO","1KOL4-nEpW7oZA2WxIvre29MYaNy_Df3r"],["تفريغ IEC","1CFAb14EbdcTgoO9W_ZNjSw8B5-u77rLc"]],"saq|0|12":[["تفريغ","1B_f7QCbFO-89wsUs4UlfxwMrM0FHvNcZ"]],"saq|0|13":[["محاضرة","18shx6-h1GCI2S92yFvYmgmzUetrBBxdJ"]],"saq|1|0":[["تفريغ","1KP-St6IKhVhPg-eUXGxG2RoXUV10y3Nt"]],"saq|1|1":[["تفريغ","1JzA-l516KJ4wNyJ0kfPFfPtkrCOgbJd2"]],"saq|1|2":[["تفريغ","1Ndm34yyOoyJz0GkMxxEwqWL1C3EWtszC"]],"saq|1|3":[["تفريغ","1qzDa1E_rYk8YpbENk_6bmb8zYjUhlnO-"]],"saq|1|4":[["تفريغ","1LSepROFhgTf9XF20TikzNxBWbuejeBmu"]],"saq|1|5":[["تفريغ","1QSrX5Zb_Dwc6XsVzHLYhTA6MFIvq9rog"]],"saq|1|6":[["تفريغ","1fmijHd1ysPP6VtX88R1UGNPVet-4f_9W"]],"saq|1|7":[["تفريغ","1kNu1D5TBlR0OnvtxB8RxJXiKS_75u6aH"]],"saq|1|8":[["تفريغ","1dnfcPjBPNM2xTB0fPsYUhPcSNOXUEMDF"]],"saq|1|9":[["تفريغ","1hi88Y2dTL2DD7SJSwKzi4U2jmbQm896d"]],"saq|1|10":[["تفريغ","1Hj-S65K2H4NsatDFMFDb_qoBb46wRExk"]],"saq|1|11":[["تفريغ","1NQbCEorz_qidJ8vBVkSLXJlShQfB74Gl"]],"saq|2|0":[["تفريغ","1pIv13Y6PIyUU7IHiHfIOS8lEWqLklS93"]],"saq|2|1":[["تفريغ","1BsVawLCiXnFKWHAfVnCJ1GmRkJEuhUqH"]],"saq|2|2":[["تفريغ","1_Uka954Lw0TIU-rUm6QJquMBZ92ElDUr"]],"saq|2|3":[["تفريغ","1ZDWKRy38WuXQzIBkxDtpRmDmfJs-X2LU"]],"saq|2|4":[["تفريغ bacterial 1","1Ccudm5nOyOEJnep7ycYP_lS4JHuhBB2Q"],["تفريغ bacterial 2","1-Y4pylA7ME_5Njejcbxrt9oiY6ibwXlA"],["تفريغ viral","1uY3jxqKwk2FH8czKMx6VH8g4sAmcDcf3"]],"saq|2|5":[["تفريغ 1","1vl7oymXwfZeJrHk61b3Tj-QTt4Lqf_EY"],["تفريغ 2","1T8gibV2GOOle1XVaHDh9eor2OhQ9q6RL"]],"saq|2|6":[["تفريغ","1m14WoZ3ZJbM21d9MlsIY9gB9XOg7_XUR"]],"saq|2|7":[["تفريغ","1FYP_lAu9xJqAAA-205MYdwHKuOqSvtpN"]],"ospe|0|0":[["manual","1dvl3XJouviecGk8QSZs2YRd98ZTufrvb"]],"ospe|0|1":[["imaging I","1Adr2AJYDTd6uY2KS6BJclINs4NbMw-gR"],["imaging II مع الحل","1WIg4o-oZ1Tk2-YUcWzXRjk3L_xWqdKIp"]],"ospe|0|2":[["تفريغ","1gV_1IrCxhgeYb3nem0wVhDlb6tHtFhqa"]],"ospe|0|3":[["تفريغ","12TDufxTaPzd6fcrdBKjEr2FjYV26GElI"]],"ospe|1|0":[["manual","1NoVNn3pUVakXQhWo1HEh5TarrZJ6W3Wt"]],"ospe|1|1":[["محاضرة","1T__EzGcV0TihxcnZt2ztHLxTMfkeJOt5"]],"ospe|1|2":[["تفريغ RS I","1F6RmhXLztMGOIsbslU65J5JjsEL44I9G"],["RS II مع الحل","1xkhLHRPJvKdabECAwAGrq7YZGcwSM4Q4"]],"ospe|1|3":[["محاضرة","1FyWQEhq50CeEt9h6YQRqWjDQSosBVNo1"]],"ospe|1|4":[["تفريغ","1GIL8Esuag61mJarIUrdOd6axex4Mx4L7"]],"ospe|2|0":[["manual","13-99Zqs7aueimvlZYTqdHjtYJX2zIr6e"]],"ospe|2|1":[["محاضرة","1O0jwSJ-1-v3jon8QC-iIItytuwr1FU8A"]],"ospe|2|2":[["محاضرة","1dGbDTl7PDyeniv2XAwqQFdomz-F-PU5A"]],"ospe|2|3":[["imaging I","1iN0dYRTtOVG96aY0wVZQRjkkz_s5xdcM"],["تفريغ II","1NYU70OsYhxebyAePGN0iVZIyP0iyPyhT"],["II مع الحل","1_vHG1By6aE-Tmv3we61rrkvXr3YzfHoh"],["III","1c1oXbLqFs_d9N8Htfctq0C-MK8yRvwxs"]],"ospe|2|4":[["تفريغ","1K1W5wVPwgP5Wbx81eKfD0FX7-qN2fXyf"]],"ospe|3|0":[["manual","1YbCY8FyMl1IqCb_H3kISe0G0oHz7Y7nP"],["imaging","11OoRQQFF4hqmLvUxJ0-MZBxIxcSSrUzZ"]],"ospe|3|1":[["محاضرة 1","1Yz9sDNs3fsCyVvbk-64itYjpH6U2V7eq"],["محاضرة 2","18bvclGchtHngzyvBS8E0Bd1AVJ5hHotx"]],"ospe|3|2":[["تفريغ","1zXGer8lRgSg-JlXwcp5Izi7Q4f_aMChH"]]};
+function links(id){return (LK[id]||[]).map(function(l){return '<a class="ch lk" target="_blank" rel="noopener" href="'+(/^https:/.test(l[1])?l[1]:'https://drive.google.com/file/d/'+l[1]+'/view')+'">'+l[0]+' ↗</a>'}).join("")}
+var PAL=["#2a9d8f","#e76f51","#e9a820","#8e6bd1","#3b82f6","#d1578b"];
+var E=[[2026,12,23,"OSCE","x"],[2026,12,27,"OSPE · 9:00 ص","x"],[2027,1,3,"SAQ","x"],[2027,1,7,"MCQ & EMQ","x"]];
+var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var EC={x:"#d9534f",s:"#8e6bd1"};
+var st={c:{},x:{},gx:{},cl:{},h:{},sel:{},r1:{},r2:{},lv:{},pf:{},pcl:{},n:0,u:0,tab:"plan"};
+try{var _t=JSON.parse(localStorage.getItem("abd-exams"));if(_t)st=_t}catch(e){}
+["c","x","gx","cl","h","sel","r1","r2","lv","pf","pcl"].forEach(function(k){st[k]=st[k]||{}});
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+// Progress is kept on this device and in the page's database, where Claude reads it.
+// shortcut: newest device wins for the whole state, move to one document per lecture if two devices are used offline.
+// 22 Dec: SAQ and OSPE lists follow the new checklists, so ticks move to the new positions once.
+var MV={saq:[[0,3,6,1,4,7,5,9,10,11],[0,2,6,3,4,7,5,9,1,10,11,12,13],[0,3,1,2,4,5,6,7]],ospe:{"0|2":"0|2","0|5":"1|1","0|10":"2|1","0|12":"3|1","1|0":"1|3","2|0":"0|3","2|1":"1|4","2|2":"2|4","2|3":"3|2"}};
+function migrate(){if(st.m1)return;st.m1=1;["c","r1","lv"].forEach(function(m){var o={};for(var k in st[m]){var p=k.split("|"),n=k;
+if(/^\d+$/.test(p[2])){if(p[0]=="saq")n="saq|"+[1,0,2][p[1]]+"|"+MV.saq[p[1]][p[2]];else if(p[0]=="ospe")n=MV.ospe[p[1]+"|"+p[2]]?"ospe|"+MV.ospe[p[1]+"|"+p[2]]:""}
+if(n)o[n]=st[m][k]}st[m]=o})}
+migrate();
+var KEYS=["m1","c","x","gx","r1","lv","pf","n"],last=pack(),ref=null,sure=false,busy=false;
+function pack(){var o={};KEYS.forEach(function(k){o[k]=st[k]});return JSON.stringify(o)}
+function keep(){try{localStorage.setItem("abd-exams",JSON.stringify(st))}catch(e){}}
+function sv(){var d=pack();if(d!=last){last=d;st.u=Date.now();push()}keep()}
+function syn(ok){document.getElementById("sy").textContent=ok?"✓ محفوظ، وكلود يقدر يشوف تقدمك":"محفوظ على هذا الجهاز فقط"}
+function report(){var o={};["osce","ospe","mcq","saq"].forEach(function(t){var a={total:0,studied:[],reviewed:[],weak:[],medium:[],strong:[]};
+groups(t).forEach(function(g){items(g).forEach(function(i){var n=g.n+": "+i[1];a.total++;if(st.c[i[0]])a.studied.push(n);if(st.r1[i[0]])a.reviewed.push(n);var l=st.lv[i[0]];if(l)a[["","weak","medium","strong"][l]].push(n)})});o[t]=a});o.tasks=Object.keys(st.pf);return o}
+function push(){if(!ref||!sure||busy)return;busy=true;var u=st.u;
+ref.set({u:u,s:pack(),report:report()}).then(function(){busy=false;syn(1);if(st.u!=u)push()},function(){busy=false;syn(0);setTimeout(push,15000)})}
+function got(s){if(s.metadata&&s.metadata.fromCache)return;sure=true;var d=s.exists?s.data():null;
+if(d&&d.u>st.u){var o=JSON.parse(d.s);KEYS.forEach(function(k){if(o[k]!==undefined)st[k]=o[k]});st.m1=o.m1;migrate();st.u=d.u;last=pack();keep();render()}
+else if(st.u>(d?d.u:0))push();syn(1)}
+function connect(){if(!window.claude||!claude.use)return syn(0);
+claude.use("db").then(function(db){if(!db)return syn(0);ref=db.doc("state/main");ref.onSnapshot(got,function(){syn(0)})},function(){syn(0)})}
+var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tk=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+function days(e){return Math.round((new Date(e[0],e[1]-1,e[2])-t0)/864e5)}
+function cdt(n){return n<0?"انتهى":n==0?"اليوم":n==1?"بكرا":"باقي "+n+" يوم"}
+function pc(a,b){return b?Math.round(a/b*100):0}
+function groups(tab){var o=[];T[tab].g.forEach(function(g,i){o.push({k:tab+"|"+i,n:g[0],c:g[1],b:g[2]})});(st.gx[tab]||[]).forEach(function(g,i){o.push({k:tab+"|g"+g.i,n:g.n,c:PAL[i%6],b:[],cu:g.i})});return o}
+function items(g){var o=[];g.b.forEach(function(t,j){o.push([g.k+"|"+j,t])});(st.x[g.k]||[]).forEach(function(c){o.push([g.k+"|x"+c.i,c.t,c.i])});return o}
+function chips(id){var l=st.lv[id]||0,LN=["المستوى؟","ضعيف","متوسط","قوي"],LC=["","#d9534f","#e9a820","#3f9142"];
+return '<div class="chips">'+links(id)+'<button class="ch'+(st.r1[id]?' on':'')+'" data-rv="1" data-rid="'+id+'">راجعتها</button><button class="ch'+(l?' on':'')+'" style="'+(l?'--c:'+LC[l]:'')+'" data-lvid="'+id+'">'+LN[l]+'</button></div>'}
+function head(){
+var nx=null;E.forEach(function(e){if(e[4]=="x"&&days(e)>=0&&!nx)nx=e});
+document.getElementById("nx").textContent=nx?nx[3]:"خلصت كل الاختبارات، مبروك!";
+document.getElementById("nd").textContent=nx?days(nx):"";
+document.getElementById("nl").textContent=nx?(days(nx)==0?"اليوم":"يوم باقي"):"";
+var ts=todayStat(),sk=streak();document.getElementById("ts").innerHTML=ts?'اليوم <b>'+ts[0]+'/'+ts[1]+'</b><div class="hb"><i style="width:'+pc(ts[0],ts[1])+'%"></i></div>'+(sk?'<span>متواصل <b>'+sk+'</b> يوم</span>':''):'ما فيه مهام اليوم'+(sk?' · متواصل <b>'+sk+'</b> يوم':'');
+var s="";["plan","osce","ospe","saq","mcq","dts"].forEach(function(k){s+='<button data-tab="'+k+'" class="'+(st.tab==k?'on':'')+'">'+T[k].n+'</button>'});
+document.getElementById("tabs").innerHTML=s}
+function render(){
+head();var tab=st.tab,h="";
+if(tab=="plan"){h=planHtml()}else if(tab=="dts"){
+E.forEach(function(e){var n=days(e),d=new Date(e[0],e[1]-1,e[2]);h+='<div class="ev'+(e[4]=="x"?' ex':'')+(n<0?' past':'')+(n==0?' now':'')+'" style="--c:'+EC[e[4]]+'"><div class="dt"><b>'+e[2]+'</b><span>'+MO[e[1]-1]+'</span></div><div class="nm">'+e[3]+'<small>'+WD[d.getDay()]+'</small></div><div class="cd">'+cdt(n)+'</div></div>'});
+}
+else{
+var G=groups(tab),tt=0,dn=0,gh="",R1=0,R2=0,LV=[0,0,0,0];
+G.forEach(function(g){var it=items(g),a=0;
+it.forEach(function(x){if(st.c[x[0]])a++;if(st.r1[x[0]])R1++;if(st.r2[x[0]])R2++;if(st.lv[x[0]])LV[st.lv[x[0]]]++});tt+=it.length;dn+=a;
+gh+='<div class="card g'+(st.cl[g.k]?' cl':'')+'" style="--c:'+g.c+'"><div class="gh" data-cl="'+g.k+'"><i class="dot"></i><h2 dir="auto">'+esc(g.n)+'</h2><span class="pill">'+a+'/'+it.length+'</span>'+(g.cu?'<button class="x" data-delg="'+g.k+'">×</button>':'')+'<span class="chev">▼</span></div><div class="bar"><i style="width:'+pc(a,it.length)+'%"></i></div><div class="items">';
+if(!it.length)gh+='<p class="empty">ما فيه شي للحين. أضف محاضرة من تحت.</p>';
+it.forEach(function(x){gh+='<div class="it"><label><input type="checkbox" data-id="'+x[0]+'"'+(st.c[x[0]]?' checked':'')+'><span dir="auto">'+esc(x[1])+'</span></label>'+(x[2]!==undefined?'<button class="x" data-del="'+g.k+'|'+x[2]+'">×</button>':'')+chips(x[0])+'</div>'});
+gh+='</div></div>'});
+var p=pc(dn,tt);
+h='<div class="card ov"><div class="ring" style="background:conic-gradient(var(--ac) '+p*3.6+'deg,var(--bd) 0)"><span>'+p+'%</span></div><div><b>تقدمك في '+T[tab].n+'</b><p>خلصت: '+dn+'/'+tt+'</p><p>راجعت: '+R1+'</p><p>ضعيف '+LV[1]+' · متوسط '+LV[2]+' · قوي '+LV[3]+'</p></div></div>'+(T[tab].note?'<p class="note">'+T[tab].note+'</p>':'')+gh;
+var sel=st.sel[tab]||"new",op='<option value="new"'+(sel=="new"?' selected':'')+'>+ مادة جديدة</option>';
+G.forEach(function(g){op+='<option value="'+g.k+'"'+(sel==g.k?' selected':'')+'>'+esc(g.n)+'</option>'});
+h+='<div class="card add"><h2>أضف مادة أو محاضرة</h2><select id="asel" aria-label="المادة">'+op+'</select><input id="ain" aria-label="الاسم" placeholder="'+(sel=="new"?'اسم المادة':'اسم المحاضرة')+'"><button class="btn" id="abtn">إضافة</button></div><button class="reset" id="rs">تصفير التقدم</button>'}
+document.getElementById("pn").innerHTML=h}
+var P=[
+[12,22,"o","يوم الـ OSCE",["s:osce|1|0-2","s:osce|0|0-3","s:osce|2|0","f:طبق كل محطة بصوت عالي وبمؤقت"]],
+[12,23,"w","بعد الـ OSCE: CVS للـ OSPE",["s:ospe|0|0-3"]],
+[12,24,"w","Respiratory و Renal للـ OSPE",["s:ospe|1|0-4","s:ospe|3|0-2"]],
+[12,25,"w","GIT للـ OSPE",["s:ospe|2|0-4"]],
+[12,26,"r","مراجعة الـ OSPE كامل",["1:CVS=ospe|0|0-3","1:Respiratory=ospe|1|0-4","1:GIT=ospe|2|0-4","1:Renal=ospe|3|0-2","f:تدريب على صور OSPE بمؤقت"]],
+[12,27,"w","بعد الـ OSPE: بداية الـ SAQ",["s:saq|0|0-4"]],
+[12,28,"w","CVS للـ SAQ",["s:saq|0|5-10","s:mcq|0|0-1"]],
+[12,29,"w","CVS و Respiratory للـ SAQ",["s:saq|0|11-13","s:saq|1|0-2","s:mcq|0|2-3"]],
+[12,30,"w","Respiratory للـ SAQ",["s:saq|1|3-8","s:mcq|0|4-5"]],
+[12,31,"w","Respiratory و GIT للـ SAQ",["s:saq|1|9-11","s:saq|2|0-2","s:mcq|0|6-7"]],
+[1,1,"w","آخر محاضرات الـ SAQ",["s:saq|2|3-7","s:mcq|0|8-9"]],
+[1,2,"r","مراجعة الـ SAQ كامل",["1:Cardiovascular=saq|0|0-13","1:Respiratory=saq|1|0-11","1:GIT=saq|2|0-7","f:كتابة إجابات SAQ بدون ملاحظات"]],
+[1,3,"w","بعد الـ SAQ: نكمل الـ MCQ",["s:mcq|0|10-12"]],
+[1,4,"w","Renal للـ MCQ",["s:mcq|1|0-4","s:mcq|2|0-2"]],
+[1,5,"w","آخر محاضرات الـ MCQ",["s:mcq|3|0-1","s:mcq|4|0-1","s:mcq|5|0-4"]],
+[1,6,"r","مراجعة الـ MCQ كامل",["1:Physiology=mcq|0|0-12","1:Anatomy=mcq|1|0-4","1:Microbiology=mcq|2|0-2","1:Pharmacology=mcq|3|0-1","1:Biochemistry=mcq|4|0-1","1:Health=mcq|5|0-4","f:حل أسئلة MCQ و EMQ على Renal"]],
+[1,7,"x","اختبار الـ MCQ & EMQ",["f:اختبار الـ MCQ & EMQ"]]];
+var SN={mcq:"MCQs",saq:"SAQs",ospe:"OSPE",osce:"OSCE"};
+function ids(s){var o=[];s.split(",").forEach(function(r){var p=r.split("|"),a=p[2].split("-");for(var j=+a[0];j<=+(a[1]||a[0]);j++)o.push(p[0]+"|"+p[1]+"|"+j)});return o}
+function ttl(id){var p=id.split("|");return T[p[0]].g[p[1]][2][p[2]]}
+function gi(id){var p=id.split("|");return T[p[0]].g[p[1]]}
+function pdate(d){return new Date(d[0]==12?2026:2027,d[0]-1,d[1])}
+function pn(d){return Math.round((pdate(d)-t0)/864e5)}
+function pOpen(i){return (i in st.pcl)?!st.pcl[i]:(pn(P[i])>=0&&pn(P[i])<=3)}
+function dayStat(i){var d=P[i],a=0,t=0;d[4].forEach(function(sp,j){var ty=sp.charAt(0),b=sp.slice(2);
+if(ty=="s"){ids(b).forEach(function(id){t++;if(st.c[id])a++})}
+else if(ty=="f"){t++;if(st.pf[b])a++}
+else if(b.indexOf("=")<0){ids(b).forEach(function(id){t++;if(st["r"+ty][id])a++})}
+else{var l=ids(b.split("=")[1]);t++;if(l.every(function(x){return st["r"+ty][x]}))a++}});return [a,t]}
+function todayStat(){var r=null;P.forEach(function(d,i){if(pn(d)==0)r=dayStat(i)});return r}
+function streak(){var k=-1,s=0;P.forEach(function(d,i){if(pn(d)<=0)k=i});for(var i=k;i>=0;i--){var x=dayStat(i);if(x[1]&&x[0]==x[1])s++;else if(pn(P[i])==0)continue;else break}return s}
+function row(attr,ok,c,t,sm,id){var k=links(id);return '<div class="it" style="--c:'+c+'"><label><input type="checkbox" '+attr+(ok?' checked':'')+'><span dir="auto">'+t+(sm?'<small> · '+sm+'</small>':'')+'</span></label>'+(k?'<div class="chips">'+k+'</div>':'')+'</div>'}
+function planHtml(){var KC={w:"#2a9d8f",r:"#e9a820",x:"#d9534f",o:"#3b82f6"},h='<div class="xs">';
+[["OSCE","osce",[2026,12,23],"#3b82f6"],["OSPE","ospe",[2026,12,27],"#e76f51"],["SAQs","saq",[2027,1,3],"#8e6bd1"],["MCQs","mcq",[2027,1,7],"#2a9d8f"]].forEach(function(x){var a=0,t=0,n=days(x[2]);groups(x[1]).forEach(function(g){items(g).forEach(function(i){t++;if(st.c[i[0]])a++})});
+h+='<div class="xc" style="--c:'+x[3]+'"><div class="xh"><b>'+x[0]+'</b><span>'+cdt(n)+'</span></div><div class="bar"><i style="width:'+pc(a,t)+'%"></i></div><small>'+(t?'خلصت '+a+'/'+t:'ما فيه محتوى')+'</small></div>'});
+h+='</div><div class="pb"><button id="pxa">افتح الكل</button><button id="pca">سكر الكل</button></div><div class="plw">';
+P.forEach(function(d,i){var dt=pdate(d),n=pn(d),ds=dayStat(i),a=ds[0],t=ds[1],r="";
+d[4].forEach(function(sp,j){var ty=sp.charAt(0),b=sp.slice(2);
+if(ty=="s"){ids(b).forEach(function(id){var g=gi(id);r+=row('data-id="'+id+'"',st.c[id],g[1],ttl(id),g[0]+' · '+SN[id.split("|")[0]],id)})}
+else if(ty=="f"){var fid=b;r+=row('data-pf="'+fid+'"',st.pf[fid],KC[d[2]],b,"")}
+else if(b.indexOf("=")<0){ids(b).forEach(function(id){var g=gi(id);r+=row('data-bd="'+ty+'~'+id+'"',st["r"+ty][id],g[1],ttl(id),g[0]+' · '+SN[id.split("|")[0]],id)})}
+else{var q=b.split("="),l=ids(q[1]);r+=row('data-bd="'+ty+'~'+l.join(";")+'"',l.every(function(x){return st["r"+ty][x]}),gi(l[0])[1],'مراجعة: '+q[0],l.length+' مواضيع · '+SN[l[0].split("|")[0]])}});
+h+='<div class="card pl'+(n<0?' past':'')+(n==0?' now':'')+(t&&a==t?' dn':'')+(pOpen(i)?'':' cl')+'" style="--c:'+KC[d[2]]+'"><div class="hd" data-pcl="'+i+'"><h2>'+WD[dt.getDay()]+' '+d[1]+' '+MO[d[0]-1]+(n==0?' · اليوم':'')+'</h2><span class="fl">'+d[3]+'</span><span class="pill">'+(t&&a==t?'\u2713 تم':a+'/'+t)+'</span><span class="chev">\u25bc</span></div><div class="bar"><i style="width:'+pc(a,t)+'%"></i></div><div class="items">'+r+'</div></div>'});
+return h+'</div>'}
+function addIt(){var s=document.getElementById("asel").value,v=document.getElementById("ain").value.trim();if(!v)return;st.n++;
+if(s=="new")(st.gx[st.tab]=st.gx[st.tab]||[]).push({i:st.n,n:v});else(st.x[s]=st.x[s]||[]).push({i:st.n,t:v});
+st.sel[st.tab]=s;sv();render()}
+document.addEventListener("click",function(e){var b=e.target.closest("button,.gh,.hd");if(!b)return;var d=b.dataset;
+if(d.tab){st.tab=d.tab;sv();render();window.scrollTo(0,0)}
+else if(d.delg){var k=d.delg;st.gx[st.tab]=(st.gx[st.tab]||[]).filter(function(g){return st.tab+"|g"+g.i!=k});delete st.x[k];["c","r1","r2","lv"].forEach(function(m){for(var c in st[m])if(c.indexOf(k+"|")==0)delete st[m][c]});sv();render()}
+else if(d.del){var p=d.del.split("|"),k2=p[0]+"|"+p[1];st.x[k2]=(st.x[k2]||[]).filter(function(c){return String(c.i)!=p[2]});["c","r1","r2","lv"].forEach(function(m){delete st[m][k2+"|x"+p[2]]});sv();render()}
+else if(d.rv){var m=st["r"+d.rv];if(m[d.rid])delete m[d.rid];else m[d.rid]=1;sv();render()}
+else if(d.lvid){var v=((st.lv[d.lvid]||0)+1)%4;if(v)st.lv[d.lvid]=v;else delete st.lv[d.lvid];sv();render()}
+else if(d.cl){if(st.cl[d.cl])delete st.cl[d.cl];else st.cl[d.cl]=1;sv();render()}
+else if(d.pcl!==undefined){var pi=+d.pcl;st.pcl[pi]=pOpen(pi)?1:0;sv();render()}
+else if(b.id=="pxa"){P.forEach(function(x,i){st.pcl[i]=0});sv();render()}
+else if(b.id=="pca"){P.forEach(function(x,i){st.pcl[i]=1});sv();render()}
+else if(b.id=="abtn")addIt();
+else if(b.id=="rs"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية لحذف كل التقدم"}else{st.c={};st.r1={};st.r2={};st.lv={};st.pf={};sv();render()}}});
+document.addEventListener("change",function(e){var t=e.target;
+if(t.dataset.id){if(t.checked)st.c[t.dataset.id]=1;else delete st.c[t.dataset.id];sv();var y=window.scrollY;render();window.scrollTo(0,y)}
+else if(t.dataset.pf){if(t.checked)st.pf[t.dataset.pf]=1;else delete st.pf[t.dataset.pf];sv();var y2=window.scrollY;render();window.scrollTo(0,y2)}
+else if(t.dataset.bd){var q=t.dataset.bd.split("~"),mm=st["r"+q[0]];q[1].split(";").forEach(function(i){if(t.checked)mm[i]=1;else delete mm[i]});sv();var y3=window.scrollY;render();window.scrollTo(0,y3)}
+else if(t.id=="asel"){st.sel[st.tab]=t.value;sv();document.getElementById("ain").placeholder=t.value=="new"?"اسم المادة":"اسم المحاضرة"}});
+document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="ain")addIt()});
+render();connect();
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&new Date().toDateString()!=now.toDateString())location.reload()});
+</script>
+</body>
+</html>
