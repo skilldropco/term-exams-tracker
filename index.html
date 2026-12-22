@@ -184,6 +184,10 @@ var P=[
 [1,7,"x","اختبار الـ MCQ & EMQ",["f:اختبار الـ MCQ & EMQ"]]];
 var SN={mcq:"MCQs",saq:"SAQs",ospe:"OSPE",osce:"OSCE"};
 function ids(s){var o=[];s.split(",").forEach(function(r){var p=r.split("|"),a=p[2].split("-");for(var j=+a[0];j<=+(a[1]||a[0]);j++)o.push(p[0]+"|"+p[1]+"|"+j)});return o}
+// Text the student pastes to Claude; the public page has no shared storage.
+function reportText(){var r=report(),o=["تقدمي في المتابعة:"],N={studied:"خلصت",reviewed:"راجعت",weak:"ضعيف",medium:"متوسط",strong:"قوي"};["osce","ospe","saq","mcq"].forEach(function(t){o.push(T[t].n+": "+r[t].studied.length+"/"+r[t].total);for(var k in N)if(r[t][k].length)o.push(N[k]+": "+r[t][k].join("، "))});if(r.tasks.length)o.push("مهام: "+r.tasks.join("، "));return o.join("\n")}
+function copyReport(b){var x=reportText(),ok=function(){b.textContent="انسخ ✓ الصقه في المحادثة"},no=function(){var a=document.createElement("textarea");a.value=x;document.body.appendChild(a);a.select();var y=document.execCommand("copy");a.remove();y?ok():window.prompt("انسخ النص:",x)};
+navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(x).then(ok,no):no()}
 function ttl(id){var p=id.split("|");return T[p[0]].g[p[1]][2][p[2]]}
 function gi(id){var p=id.split("|");return T[p[0]].g[p[1]]}
 function pdate(d){return new Date(d[0]==12?2026:2027,d[0]-1,d[1])}
@@ -200,7 +204,7 @@ function row(attr,ok,c,t,sm,id){var k=links(id);return '<div class="it" style="-
 function planHtml(){var KC={w:"#2a9d8f",r:"#e9a820",x:"#d9534f",o:"#3b82f6"},h='<div class="xs">';
 [["OSCE","osce",[2026,12,23],"#3b82f6"],["OSPE","ospe",[2026,12,27],"#e76f51"],["SAQs","saq",[2027,1,3],"#8e6bd1"],["MCQs","mcq",[2027,1,7],"#2a9d8f"]].forEach(function(x){var a=0,t=0,n=days(x[2]);groups(x[1]).forEach(function(g){items(g).forEach(function(i){t++;if(st.c[i[0]])a++})});
 h+='<div class="xc" style="--c:'+x[3]+'"><div class="xh"><b>'+x[0]+'</b><span>'+cdt(n)+'</span></div><div class="bar"><i style="width:'+pc(a,t)+'%"></i></div><small>'+(t?'خلصت '+a+'/'+t:'ما فيه محتوى')+'</small></div>'});
-h+='</div><div class="pb"><button id="pxa">افتح الكل</button><button id="pca">سكر الكل</button></div><div class="plw">';
+h+='</div><div class="pb"><button id="pxa">افتح الكل</button><button id="pca">سكر الكل</button><button id="cpy">انسخ تقدمي لكلود</button></div><div class="plw">';
 P.forEach(function(d,i){var dt=pdate(d),n=pn(d),ds=dayStat(i),a=ds[0],t=ds[1],r="";
 d[4].forEach(function(sp,j){var ty=sp.charAt(0),b=sp.slice(2);
 if(ty=="s"){ids(b).forEach(function(id){var g=gi(id);r+=row('data-id="'+id+'"',st.c[id],g[1],ttl(id),g[0]+' · '+SN[id.split("|")[0]],id)})}
@@ -220,6 +224,7 @@ else if(d.rv){var m=st["r"+d.rv];if(m[d.rid])delete m[d.rid];else m[d.rid]=1;sv(
 else if(d.lvid){var v=((st.lv[d.lvid]||0)+1)%4;if(v)st.lv[d.lvid]=v;else delete st.lv[d.lvid];sv();render()}
 else if(d.cl){if(st.cl[d.cl])delete st.cl[d.cl];else st.cl[d.cl]=1;sv();render()}
 else if(d.pcl!==undefined){var pi=+d.pcl;st.pcl[pi]=pOpen(pi)?1:0;sv();render()}
+else if(b.id=="cpy")copyReport(b);
 else if(b.id=="pxa"){P.forEach(function(x,i){st.pcl[i]=0});sv();render()}
 else if(b.id=="pca"){P.forEach(function(x,i){st.pcl[i]=1});sv();render()}
 else if(b.id=="abtn")addIt();
