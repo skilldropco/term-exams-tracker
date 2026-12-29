@@ -80,7 +80,7 @@ main{max-width:680px;margin:0 auto;padding:14px 14px 40px}
 <div class="hr" id="ts"></div>
 <small id="sy" role="status">جاري الاتصال...</small>
 </div>
-<a class="go" href="saq.html"><b>ادخل مذاكرة الساك</b><span>الأربع موديولات: ملخصات وصور و813 سؤال، كل سؤال بشرحه ورسمته، وتصحيح لجوابك</span></a>
+<a class="go" href="saq.html"><b>ادخل مذاكرة الساك</b><span>الأربع موديولات: ملخصات وصور و1413 سؤال، كل سؤال بشرحه ورسمته، وتصحيح لجوابك</span></a>
 <div class="tabs" id="tabs"></div>
 <div id="pn"></div>
 </main>
@@ -133,11 +133,14 @@ claude.use("db").then(function(db){if(!db)return syn(0);ref=db.doc("state/main")
 var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tk=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
 function days(e){return Math.round((new Date(e[0],e[1]-1,e[2])-t0)/864e5)}
 function cdt(n){return n<0?"انتهى":n==0?"اليوم":n==1?"بكرا":"باقي "+n+" يوم"}
+// saq.html ticks lectures too; pick them up when the student comes back to this page
+function back(){try{var t=JSON.parse(localStorage.getItem("abd-exams"));if(t&&t.u>st.u){st.c=t.c;sv();render()}}catch(e){}}
+addEventListener("pageshow",function(e){if(e.persisted)back()});addEventListener("storage",back);
 function pc(a,b){return b?Math.round(a/b*100):0}
 function groups(tab){var o=[];T[tab].g.forEach(function(g,i){o.push({k:tab+"|"+i,n:g[0],c:g[1],b:g[2]})});(st.gx[tab]||[]).forEach(function(g,i){o.push({k:tab+"|g"+g.i,n:g.n,c:PAL[i%6],b:[],cu:g.i})});return o}
 function items(g){var o=[];g.b.forEach(function(t,j){o.push([g.k+"|"+j,t])});(st.x[g.k]||[]).forEach(function(c){o.push([g.k+"|x"+c.i,c.t,c.i])});return o}
 function chips(id){var l=st.lv[id]||0,LN=["المستوى؟","ضعيف","متوسط","قوي"],LC=["","#d9534f","#e9a820","#3f9142"];
-return '<div class="chips">'+links(id)+'<button class="ch'+(st.r1[id]?' on':'')+'" data-rv="1" data-rid="'+id+'">راجعتها</button><button class="ch'+(l?' on':'')+'" style="'+(l?'--c:'+LC[l]:'')+'" data-lvid="'+id+'">'+LN[l]+'</button></div>'}
+return '<div class="chips">'+links(id)+(/saq\.html/.test((LK[id]||[]).map(String).join())?'<span class="ch" style="border-color:#3f9142;color:#2c7030">✓ تمت</span>':'')+'<button class="ch'+(st.r1[id]?' on':'')+'" data-rv="1" data-rid="'+id+'">راجعتها</button><button class="ch'+(l?' on':'')+'" style="'+(l?'--c:'+LC[l]:'')+'" data-lvid="'+id+'">'+LN[l]+'</button></div>'}
 function head(){
 var nx=null;E.forEach(function(e){if(e[4]=="x"&&days(e)>=0&&!nx)nx=e});
 document.getElementById("nx").textContent=nx?nx[3]:"خلصت كل الاختبارات، مبروك!";
